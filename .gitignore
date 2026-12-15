@@ -1,0 +1,17 @@
+# Local lab artifacts
+*.ovpn
+*.pcap
+*.pcapng
+*.log
+*.xml
+*.nmap
+*.gnmap
+*.sqlite
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Keep repo structure
+!templates/
+!checklists/
