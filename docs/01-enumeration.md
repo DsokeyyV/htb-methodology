@@ -120,16 +120,16 @@ Then open the two main playbooks depending on what you see:
 | 161/udp | SNMP | `public` community, process args with creds | [03 §18](03-services.md) |
 | 389/636/3268 | LDAP | Anonymous bind, base DN, user dump | [03 §9](03-services.md) |
 | 1433 | MSSQL | `sa` empty/default, `xp_cmdshell`, NetNTLM capture | [03 §13](03-services.md) |
-| 2375/2376 | Docker API | Unauthenticated API → host mount RCE | [03 §22](03-services.md) |
+| 2375/2376 | Docker API | Unauthenticated API → host mount RCE | [03 §21](03-services.md) |
 | 3306 | MySQL | `root` empty password, `INTO OUTFILE` webshell | [03 §14](03-services.md) |
 | 3389 | RDP | Valid creds, NLA info, Pass-the-Hash | [03 §12](03-services.md) |
 | 5432 | PostgreSQL | `postgres` weak/empty password, `COPY TO PROGRAM` | [03 §15](03-services.md) |
 | 5985/5986 | WinRM | Valid creds / hash → `evil-winrm` | [03 §11](03-services.md) |
 | 6379 | Redis | No auth, `CONFIG SET` webshell / SSH key | [03 §16](03-services.md) |
 | 8000–9090 | HTTP alt | Web playbook, panels (Tomcat, Jenkins) | [02](02-web.md) |
-| 9200 | Elasticsearch | Unauth indices, leak creds/logs | [03 §23](03-services.md) |
+| 9200 | Elasticsearch | Unauth indices, leak creds/logs | [03 §22](03-services.md) |
 | 11211 | Memcached | `stats items`, cachedump, sessions | [03 §17](03-services.md) |
-| 27017 | MongoDB | No auth, dump databases | [03 §26](03-services.md) |
+| 27017 | MongoDB | No auth, dump databases | [03 §25](03-services.md) |
 
 Every other port: `nmap -Pn -sV --version-all -p PORT`, then banner-grab with `nc`, `curl`, `openssl s_client`, or `searchsploit "service version"`.
 
