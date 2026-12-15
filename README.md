@@ -1,4 +1,6 @@
-# HTB Methodology — The Complete Practical Playbook
+![HTB Machine — The Complete Practical Playbook](assets/social-preview.png)
+
+# HTB Machine — The Complete Practical Playbook
 
 A complete, command-ready methodology for solving **Hack The Box** machines: Linux, Windows, and Active Directory — from the first Nmap scan to `root` / `Administrator` and the final write-up.
 
@@ -66,6 +68,7 @@ The loop is not linear. You will go back to enumeration after every single step.
 | [templates/writeup.md](templates/writeup.md) | Clean write-up template |
 | [scripts/setup-kali.sh](scripts/setup-kali.sh) | Idempotent Kali/Parrot toolchain installer |
 | [scripts/htb-recon.sh](scripts/htb-recon.sh) | First-pass recon automation helper |
+| [assets/social-preview.png](assets/social-preview.png) | Repository banner / social preview image (1280×640) |
 
 ---
 
